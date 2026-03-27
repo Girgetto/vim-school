@@ -17,6 +17,7 @@ interface User {
 // TASK 2: Use `D` to delete from the `TODO` word to end of line on the next line.
 // Keep the leading `//` — just delete from `TODO` onwards.
 // TODO: remove this after migration is complete and tests are green
+// SOLUTION 2: Move cursor to `T` of `TODO`, press `D` — deletes to end of line, leaving `// ` intact.
 
 function getUser(id: string): User | null {
   // TASK 3: Use `C` to change the return statement below to `return null;`
