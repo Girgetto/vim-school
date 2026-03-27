@@ -9,7 +9,7 @@ import { join } from "path";
 // TASK 1: Use `$` to jump to the end of this comment line, then `0` to return.
 // SOLUTION 1: Press `$` — cursor jumps to the last character. Press `0` to go back to column 1.
 
-function processUserData(userId: string, options: { timeout: number; retries: number }) {
+function processUserData(userId: string, options: { timeout: number; retries: number }): unknown {
   // TASK 2: Use `w` repeatedly (or `3w`) to move from `processUserData` to `options`.
   // SOLUTION 2: Starting on `processUserData`, press `3w` to land on `options`.
 
@@ -67,4 +67,4 @@ function buildConfig(env: "development" | "staging" | "production") {
 // SOLUTION 8: Press `t,` — cursor lands on the character before `,`. Press `;` to jump to next `,`.
 
 const config = buildConfig("development");
-const result = fetchEndpoint("users", { page: "1", limit: "20" });
+void fetchEndpoint("users", { page: "1", limit: "20" });
