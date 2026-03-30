@@ -17,6 +17,9 @@ Pick any topic — each module is self-contained. Do them in any order.
 | 08 | [Macros](08-macros/README.md) | qa, @a, @@, recursive macros |
 | 09 | [Splits & Tabs](09-splits-and-tabs/README.md) | :sp/:vs, Ctrl-w moves, :tabnew |
 | 10 | [Coding Workflow](10-coding-workflow/README.md) | LSP (gd/gr/K), quickfix, diagnostics |
+| 11 | [Command-line mode](11-command-line-mode/README.md) | :g, :v, :norm, ranges, q: |
+| 12 | [Buffers](12-buffers/README.md) | :ls, :bn/:bp, :b#, Ctrl-^, :bufdo |
+| 13 | [Insert mode shortcuts](13-insert-mode/README.md) | Ctrl-w/u/r/o, Ctrl-t/d, Ctrl-r= |
 
 ## How to use
 
@@ -26,8 +29,9 @@ cd into any module folder and open the exercise file:
 cd 03-text-objects && nvim exercise.ts
 ```
 
-For module 09 (splits & tabs), open both exercise files:
+For modules with two exercise files (09, 12), open both at once:
 
 ```bash
 cd 09-splits-and-tabs && nvim exercise.ts exercise-b.ts
+cd 12-buffers && nvim exercise.ts exercise-b.ts
 ```
