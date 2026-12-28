@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>vim-school: practise Vim in the browser</title>
+    <meta name="description" content="Short Vim drills in a live editor: motions, operators, text objects, visual mode, search, command line, buffers and insert mode." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316181d'/%3E%3Crect x='10' y='6' width='12' height='20' fill='%238cc8ff'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <div id="field">
+      <header>
+        <a id="brand" href="#motions/1">vim-school</a>
+        <nav id="modules" aria-label="Modules"></nav>
+      </header>
+      <main>
+        <section id="prompt">
+          <h1 id="task" aria-live="polite"></h1>
+          <p id="tip"></p>
+        </section>
+        <section id="work" aria-label="Drill">
+          <div id="panes">
+            <div id="editor"></div>
+            <figure id="goal">
+              <figcaption>Goal</figcaption>
+              <div id="goal-text"></div>
+            </figure>
+          </div>
+          <pre id="message" role="status" hidden></pre>
+          <div id="status">
+            <b id="mode">Normal</b><span id="file"></span><span id="pending"></span><span id="count"></span><span id="pos"></span>
+          </div>
+        </section>
+        <div id="controls">
+          <button id="next" class="main">Next drill</button>
+          <button id="restart">Restart</button>
+          <button id="reveal" aria-expanded="false" aria-controls="answer">Show keys</button>
+          <span id="answer" hidden></span>
+          <p id="result" role="status"></p>
+        </div>
+        <nav id="drills" aria-label="Drills in this module"></nav>
+      </main>
+    </div>
+    <section id="sheet">
+      <div>
+        <h2 id="sheet-title"></h2>
+        <dl id="commands"></dl>
+      </div>
+      <div>
+        <h2>Tips</h2>
+        <ol id="tips"></ol>
+        <h2>Good to know</h2>
+        <ul>
+          <li>The editor is keyboard only. Clicking focuses it but won’t move the cursor. You need a physical keyboard.</li>
+          <li id="browser-keys">Browsers keep <kbd>Ctrl-w</kbd>, <kbd>Ctrl-t</kbd> and <kbd>Ctrl-n</kbd> for tabs and windows. Here, press <kbd>Alt-w</kbd>, <kbd>Alt-t</kbd> and <kbd>Alt-n</kbd> instead.</li>
+          <li>Progress is saved in this browser only. <button id="forget">Clear progress</button></li>
+          <li>For the full exercises in Neovim, <a href="https://github.com/Girgetto/vim-school">get the repo</a>.</li>
+        </ul>
+      </div>
+    </section>
+  </body>
+</html>

@@ -4,5 +4,6 @@
     "module": "ESNext",
     "strict": true
   },
-  "include": ["**/*.ts"]
+  "include": ["**/*.ts"],
+  "exclude": ["node_modules", "web"]
 }
