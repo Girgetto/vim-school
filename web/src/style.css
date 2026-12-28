@@ -1,0 +1,118 @@
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#ffffff, #14161b);
+  --ink: light-dark(#14161b, #eceef2);
+  --soft: light-dark(#59606d, #a2a9b6);
+  --line: light-dark(#d9dce2, #333842);
+  --pane: light-dark(#ffffff, #1b1e25);
+  --pane-2: light-dark(#f4f5f7, #22262e);
+  --key: light-dark(#eceef2, #2b303a);
+  --string: light-dark(#8a4b00, #f3c178);
+  --keyword: light-dark(#7a1fa2, #d8a6f0);
+  --number: light-dark(#0b5cad, #8cc8ff);
+  --on-field: #14161b;
+  --mono: "JetBrains Mono Variable", ui-monospace, Menlo, Consolas, monospace;
+}
+/* The field shows Vim's mode: it changes colour as you do. */
+body { --field: #8cc8ff; }
+body[data-mode="insert"] { --field: #ffd54a; }
+body[data-mode="visual"] { --field: #ffa8c9; }
+body[data-mode="command"] { --field: #b5e39a; }
+
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 16px/1.55 "Instrument Sans Variable", system-ui, sans-serif;
+}
+h1, h2, p, figure, dl, dd, ol, ul { margin: 0; }
+a { color: inherit; }
+button {
+  font: inherit; font-weight: 600; color: inherit; cursor: pointer;
+  min-height: 44px; padding: 0 18px; border: 2px solid currentColor; border-radius: 8px; background: transparent;
+}
+:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+kbd { font-family: var(--mono); font-size: 0.88em; padding: 0.1em 0.38em; border-radius: 5px; background: var(--key); overflow-wrap: anywhere; }
+
+#field { background: var(--field); color: var(--on-field); padding-bottom: 40px; transition: background-color 0.15s; }
+header, main, #sheet { max-width: 1240px; margin-inline: auto; padding-inline: max(16px, 3vw); }
+header { display: flex; align-items: center; gap: 24px; padding-block: 12px; }
+#brand { font: 700 18px var(--mono); text-decoration: none; flex: none; padding-block: 10px; }
+#modules { display: flex; flex-wrap: wrap; gap: 2px; overflow-x: auto; scrollbar-width: none; padding: 4px; flex: 1; }
+#modules a { flex: none; display: flex; align-items: center; gap: 5px; min-height: 40px; padding: 0 9px; border-radius: 8px; text-decoration: none; font-weight: 500; font-size: 15px; }
+#modules a:hover { background: #ffffff66; }
+#modules a[aria-current] { background: var(--on-field); color: #fff; }
+#modules small { font-size: 13px; opacity: 0.75; }
+
+#prompt { padding-block: clamp(16px, 3vw, 36px) 20px; min-height: 132px; }
+h1 { font-size: clamp(22px, 2.6vw, 32px); line-height: 1.3; font-weight: 600; max-width: 34em; text-wrap: pretty; }
+#prompt kbd, #controls kbd { background: #ffffffa6; color: var(--on-field); }
+#tip { margin-top: 8px; max-width: 65ch; }
+
+#work { background: var(--pane); color: var(--ink); border-radius: 12px; overflow: hidden; }
+#panes { display: grid; grid-template-columns: minmax(0, 1fr); }
+#panes:has(#goal:not([hidden])) { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+#editor { min-height: 270px; }
+#editor .cm-editor { height: 100%; font-size: 16px; }
+#editor .cm-editor.cm-focused { outline: none; }
+#editor .cm-scroller, #goal pre { font-family: var(--mono); line-height: 1.65; font-variant-ligatures: none; }
+#editor .cm-content { padding-block: 14px; caret-color: var(--ink); }
+#editor .cm-gutters { background: transparent; border: 0; color: var(--soft); padding-left: 6px; }
+#editor .cm-fat-cursor { background: var(--field) !important; color: var(--on-field) !important; }
+#editor .cm-editor:not(.cm-focused) .cm-fat-cursor { background: none !important; color: transparent !important; outline: 2px solid var(--soft) !important; }
+#editor .cm-cursor { border-left: 2px solid var(--ink); }
+#editor .cm-selectionBackground { background: light-dark(#ffc9de, #6b3350) !important; }
+#editor .cm-searchMatch { background: light-dark(#ffe48a, #6a5715); }
+#editor .cm-panels { background: var(--pane-2); color: var(--ink); border: 0; }
+#editor .cm-vim-panel { font: 16px var(--mono); padding: 8px 14px; }
+#editor .cm-vim-panel input { font: inherit; color: inherit; background: none; border: 0; outline: 0; }
+#editor .target { outline: 2px solid light-dark(#d6246c, #ff7fb0); outline-offset: 1px; border-radius: 3px; }
+
+.tok-keyword { color: var(--keyword); }
+.tok-string, .tok-string2 { color: var(--string); }
+.tok-number, .tok-bool { color: var(--number); }
+.tok-comment { color: var(--soft); }
+
+#goal { background: var(--pane-2); padding: 14px 0; }
+#goal figcaption { font-weight: 600; padding-inline: 18px; margin-bottom: 4px; }
+#goal pre { margin: 0; font-size: 16px; white-space: pre-wrap; overflow-wrap: anywhere; }
+#goal pre span { display: block; padding-inline: 18px; }
+#goal .changed { background: light-dark(#d9f2cb, #2c4a20); }
+#goal ol { padding-left: 42px; }
+#goal li { padding-block: 4px; }
+#goal li.met { text-decoration: line-through; color: var(--soft); }
+
+#message { margin: 0; padding: 10px 18px; font: 15px/1.6 var(--mono); border-top: 1px solid var(--line); white-space: pre-wrap; }
+#status { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; padding: 8px 18px; font: 14px var(--mono); background: var(--on-field); color: #eceef2; min-height: 42px; }
+#mode { background: var(--field); color: var(--on-field); padding: 3px 10px; border-radius: 5px; min-width: 84px; text-align: center; }
+#pending { flex: 1; color: #a2a9b6; white-space: nowrap; overflow: hidden; }
+
+#controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-block: 18px; }
+.main { background: var(--on-field); color: #fff; border-color: var(--on-field); }
+#answer { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+#answer kbd { font-size: 16px; white-space: pre-wrap; }
+#result { flex-basis: 100%; font-size: 18px; font-weight: 600; min-height: 1.55em; }
+body:not(.done) #result { visibility: hidden; }
+
+#drills { display: flex; flex-wrap: wrap; gap: 6px; }
+#drills a { display: grid; place-items: center; width: 44px; height: 44px; border: 2px solid #14161b59; border-radius: 8px; text-decoration: none; font-weight: 600; }
+#drills a.solved { background: #ffffff73; }
+#drills a.clean { background: #fff; border-color: #fff; }
+#drills a[aria-current] { border-color: var(--on-field); box-shadow: inset 0 0 0 1px var(--on-field); }
+
+#sheet { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 32px clamp(28px, 5vw, 72px); padding-block: 48px 64px; }
+h2 { font-size: 22px; line-height: 1.3; margin-bottom: 12px; }
+#sheet ol, #sheet ul { padding-left: 20px; display: grid; gap: 10px; margin-bottom: 32px; }
+#sheet button { min-height: 36px; padding-inline: 12px; border-width: 1px; font-size: 14px; }
+dl div { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr); gap: 16px; padding-block: 7px; border-bottom: 1px solid var(--line); }
+
+@media (max-width: 760px) {
+  header { flex-wrap: wrap; gap: 0; }
+  #modules { flex-basis: 100%; flex-wrap: nowrap; }
+  #panes:has(#goal:not([hidden])), #sheet { grid-template-columns: minmax(0, 1fr); }
+  #editor { min-height: 200px; }
+  dl div { grid-template-columns: minmax(0, 8.5em) minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

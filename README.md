@@ -3,6 +3,11 @@
 Modular exercises to code at max speed in Neovim.
 Pick any topic — each module is self-contained. Do them in any order.
 
+## Practise in the browser
+
+**[girgetto.github.io/vim-school](https://girgetto.github.io/vim-school/)** has short, self-checking drills
+for the modules in this repo, in a live Vim editor. Nothing to install. See [web/](web/README.md) for the source.
+
 ## Modules
 
 | # | Topic | Key skills |
