@@ -16,10 +16,6 @@ export interface Snapshot {
   dirty: string[];
   /** Command lines (`:` and `/`) run since the previous step. */
   ran: string[];
-  /** Contents of the unnamed register. */
-  yanked: string;
-  /** True while search matches are highlighted. */
-  highlighted: boolean;
 }
 
 export interface Drill {
@@ -545,7 +541,7 @@ const b = new;`,
   timeout: 5000,
   ①debug: true,
 };`,
-        steps: [{ say: "Clear the highlight", ok: (s) => !s.highlighted }],
+        steps: [{ say: "Clear the highlight", ok: (s) => s.ran.some((c) => /^:noh/.test(c)) }],
         keys: ["/debug", "<CR>", ":noh", "<CR>"],
       },
     ],

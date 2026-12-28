@@ -159,8 +159,6 @@ export class VimEditor {
       files,
       dirty: this.buffers.filter((b) => files[b.name] !== b.saved).map((b) => b.name),
       ran: this.ran,
-      yanked: Vim.getRegisterController().getRegister('"').toString(),
-      highlighted: !!this.cm.state.vimPlugin?.query,
     };
   }
 
